@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "An AI-Assisted Lean 4 Formalization of Cho-Choi-Park Conjecture 1.6 (Independent Domination)"
+message: "If you use this Lean 4 formalization of Cho-Choi-Park Conjecture 1.6, please cite this repository."
+type: software
+authors:
+  - family-names: Pusuluri
+    given-names: Krishna
+    email: pusuluri.krishna@gmail.com
+repository-code: "https://github.com/pusulurikrishna/AIAssistedLeanIndepDomination"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - AI-assisted theorem proving
+  - independent domination number
+  - bounded maximum degree
+  - Brooks' theorem
+  - Cho-Kim-Kim-Oum

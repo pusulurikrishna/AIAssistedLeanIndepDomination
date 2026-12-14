@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\title{An AI-Assisted Lean 4 Formalization of Cho--Choi--Park Conjecture 1.6}
+\author{Krishna Pusuluri \\ \small (with AI-assisted Lean formalization and exposition via Google Antigravity Orchestrator)}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, machine-checked Lean 4 formalization of both parity cases of Cho--Choi--Park Conjecture~1.6 (\texttt{arXiv:2107.00295}), originally proved analytically by Cho, Kim, Kim, and Oum (\texttt{arXiv:2202.09594}, \emph{J.~Combin.~Theory Ser.~B} 158 (2023), 341--352): for every finite graph $G$ on $n$ vertices without isolated vertices ($\delta(G) > 0$) and maximum degree $\Delta = \Delta(G)$, the independent domination number $i(G)$ satisfies $(\Delta+2)^2 i(G) \le (\Delta^2+4)n$ for even $\Delta$ and $(\Delta+1)(\Delta+3)i(G) \le (\Delta^2+3)n$ for odd $\Delta$. Our formalization proves the unified integer bound $(\lfloor \Delta^2/4 \rfloor + \Delta + 1)i(G) \le (\lfloor \Delta^2/4 \rfloor + 1)n$ via Brooks' theorem, $\Delta$-special component structure, degree-$1$ neighbor counting, and strong induction on $|V| + |E|$. All proofs are checked inside Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc2}, Mathlib4) using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and accepted across Lean's kernel, \texttt{nanoda}, and \texttt{con-ron} via Palomar Comparator. Consistent with our black-box verification workflow, the human author is not a specialist in combinatorics and relied on kernel verification of the benchmark statements while AI tools drafted the formal proofs and exposition.
+\end{abstract}
+
+\section{Statements of the Formalized Theorems}
+Let $G = (V, E)$ be a finite simple graph without isolated vertices ($0 < \delta(G)$) on $n = |V|$ vertices, with maximum degree $D = \Delta(G)$ and independent domination number $i(G)$ (minimum cardinality of a subset $S \subseteq V$ that is both independent and dominating). Cho--Choi--Park Conjecture~1.6 states:
+\begin{quote}
+\textbf{Even Case (\texttt{IndepDominationChallenge.independentDominationEven}).}
+If $D$ is even, then $(D + 2)^2 i(G) \le (D^2 + 4)n$.
+
+\textbf{Odd Case (\texttt{IndepDominationChallenge.independentDominationOdd}).}
+If $D$ is odd, then $(D + 1)(D + 3) i(G) \le (D^2 + 3)n$.
+\end{quote}
+Both statements in \texttt{Challenge.lean} import the exact definitions from \texttt{IndepDomination/Defs.lean} matching Google DeepMind's \texttt{formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean}). Both follow immediately from the unified integer inequality
+\[
+  \left(\left\lfloor \frac{D^2}{4} \right\rfloor + D + 1\right) i(G) \le \left(\left\lfloor \frac{D^2}{4} \right\rfloor + 1\right) n
+\]
+proved in \texttt{IndepDomination.indepDominationNumber\_le\_of\_minDegree\_pos}.
+
+\section{Modular Proof Architecture}
+The Lean formalization comprises 9,137 lines across self-contained modules:
+\begin{enumerate}
+  \item \textbf{Foundations and Subcubic Case (\texttt{Defs.lean}, \texttt{Basic.lean}):} Defines \texttt{SimpleGraph.indepDominationNumber}, establishes component additivity and closed-neighborhood reduction bounds, and proves $2\,i(G) \le |V|$ whenever $\Delta(G) \le 3$ and $\delta(G) > 0$.
+  \item \textbf{Brooks' Theorem (\texttt{Brooks.lean}):} Proves greedy $(\Delta)$-colorability for connected non-complete non-odd-cycle graphs, yielding independent sets of size at least $|V|/\Delta$ and portal bounds for induced subgraphs.
+  \item \textbf{$\Delta$-Special Components (\texttt{SpecialGraphs.lean}, \texttt{ComponentCount.lean}):} Formalizes cycle membership (\texttt{InCycle}) and the extremal $\Delta$-special family (\texttt{IsDeltaSpecial}), proving their exact equality $( \lfloor \Delta^2/4 \rfloor + \Delta ) i(G) = \lfloor \Delta^2/4 \rfloor |V| + \Delta$, minimum order bound, and additivity of special-component counts across graph partitions.
+  \item \textbf{Selection Lemmas and Zero-Leaf Case (\texttt{SelectionLemmas.lean}, \texttt{ClaimOne.lean}):} Analyzes degree-$1$ neighbor counts around degree $\ge 2$ vertices, discharges the uniform-leaf regime (\texttt{lemma\_all\_d1}), and resolves vertices with no degree-$1$ neighbors (\texttt{claim\_degree1}, Claim~4.2 of \cite{ckko2022}) using edge-deletion induction and independent-set augmentation.
+  \item \textbf{Main Induction and Parity Specialization (\texttt{MainTheorem.lean}, \texttt{Solution.lean}):} Proves Theorem~4.1 of \cite{ckko2022} by strong induction on $|V| + |E|$ with weights $(c_A(\Delta), c_B(\Delta))$, separates $\Delta$-special components from the remainder of an isolate-free graph to deduce Corollary~1.3, and specializes $D = 2k$ and $D = 2k+1$ into \texttt{Solution.lean}.
+\end{enumerate}
+
+\section{Verification and AI-Assisted Methodology}
+This formalization was built with \textbf{Google Antigravity Orchestrator} using \textbf{Gemini 4 Neon Medium} (subscription-based usage; builds executed on a Dell Precision 7820 Tower workstation). No external numerical solvers or heuristics were used; all mathematical claims are proved constructively or classically within Lean~4 and Mathlib4.
+
+The repository passes \texttt{./scripts/verify\_lean.sh} (confirming zero \texttt{sorry}, zero custom axioms, and dependency strictly on \texttt{[propext, Classical.choice, Quot.sound]} in \texttt{IndepDomination/AxiomAudit.lean}) and \texttt{./scripts/verify-comparator.sh} (confirming kernel equivalence of \texttt{Challenge.lean} and \texttt{Solution.lean} across Lean's default kernel, \texttt{nanoda}, and \texttt{con-ron}, with 10,039 declarations accepted). Following a black-box verification workflow for non-specialists, the human author inspected the statement surface, axiom audit, and verifier outputs while AI drafted the formal proof modules and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{ccp2021} E.-K.~Cho, I.~Choi, and B.~Park, \emph{On independent domination of regular graphs}, \texttt{arXiv:2107.00295}, 2021.
+\bibitem{ckko2022} E.-K.~Cho, J.~Kim, M.~Kim, and S.~Oum, \emph{Independent domination of graphs with bounded maximum degree}, \texttt{arXiv:2202.09594}, 2022; \emph{J.~Combin.~Theory Ser.~B} 158 (2023), 341--352.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}

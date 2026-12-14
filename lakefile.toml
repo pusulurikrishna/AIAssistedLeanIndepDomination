@@ -1,0 +1,23 @@
+name = "IndepDominationLean"
+version = "0.1.0"
+defaultTargets = ["IndepDominationProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "IndepDominationProof"
+roots = ["IndepDominationProof"]
+
+[[lean_lib]]
+name = "IndepDomination"
+roots = ["IndepDomination"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

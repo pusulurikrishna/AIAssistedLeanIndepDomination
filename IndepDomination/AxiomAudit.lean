@@ -1,0 +1,8 @@
+module
+
+public import IndepDomination.MainTheorem
+public import Solution
+
+#print axioms IndepDomination.indepDominationNumber_le_of_minDegree_pos
+#print axioms IndepDominationChallenge.independentDominationEven
+#print axioms IndepDominationChallenge.independentDominationOdd
