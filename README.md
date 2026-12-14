@@ -113,7 +113,7 @@ Verified locally to accept `Solution` with `"Your solution is okay!"` across Lea
 
 ## AI-Assisted Methodology & Limitations
 
-This formalization was created with **Google Antigravity Orchestrator** using **Gemini 4 Neon Medium** (subscription-based usage; Lean builds run on a Dell Precision 7820 Tower workstation). Following a **black-box kernel-verification workflow**, the human author is not a specialist in graph theory or combinatorics and relied on inspecting the theorem statements in `Challenge.lean` and running the automated verifier and Comparator gates (`verify_lean.sh`, `verify-comparator.sh`), while AI drafted the internal Lean 4 proofs and exposition.
+This formalization was created with **Google Antigravity Orchestrator** using **Gemini 4 Neon Medium** (subscription-based usage; Lean builds run on a Dell Precision 7820 Tower workstation; roughly a couple of hours), with **GitHub Copilot Fusion (free tier, $0)** additionally used for a minor independent pre-submission verification pass on repository structure, benchmark correspondence, and Palomar metadata. Following a **black-box kernel-verification workflow**, the human author is not a specialist in graph theory or combinatorics and relied on inspecting the theorem statements in `Challenge.lean` and running the automated verifier and Comparator gates (`verify_lean.sh`, `verify-comparator.sh`), while AI drafted the internal Lean 4 proofs and exposition.
 
 ## Citation
 

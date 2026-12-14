@@ -78,11 +78,16 @@ automation:
       framework: "Google Antigravity Orchestrator"
       tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback; zero external solvers or numerical scripts."
       cost:
-        wall_time: "several hours across agentic proof sessions"
+        wall_time: "a couple of hours"
         spend_usd: "subscription-based usage"
         hardware: "API-hosted model; Lean builds on a local Dell Precision 7820 Tower (Intel Xeon Bronze 3104, 6 cores @ 1.70 GHz, 32 GB RAM, NVIDIA Quadro P1000 unused, Ubuntu 26.04.1 LTS)"
       prompting_notes: "Human specified the target conjectures from formal-conjectures and Palomar verification gates; AI drafted the Lean 4 proof modules, Brooks/special-graph/inductive reductions, and paper draft."
-  spend_usd: "subscription-based usage"
+    - method: "copilot"
+      framework: "GitHub Copilot Fusion (free tier)"
+      cost:
+        spend_usd: 0
+      prompting_notes: "Used for independent pre-submission review of repository structure, statement fidelity, and Palomar metadata."
+  spend_usd: "Antigravity subscription-based usage; GitHub Copilot Fusion used on the free tier ($0)"
   notes: "All theorem proofs are verified exclusively by the Lean 4 kernel and checked across Lean, nanoda, and con-ron via Palomar Comparator."
 
 fidelity:
@@ -96,6 +101,8 @@ review:
     followed a black-box kernel-verification workflow: inspecting Challenge.lean /
     IndepDomination/Defs.lean statements, AxiomAudit.lean, and automated
     build/comparator gates across Lean, nanoda, and con-ron.
+    GitHub Copilot Fusion (free tier) was also used for a minor independent
+    pre-submission verification pass on repository structure and metadata.
 
 alignment:
   namespace: "IndepDominationChallenge"
