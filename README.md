@@ -15,7 +15,7 @@ It is packaged for independent verification and Palomar Registry submission (`Ch
 
 ## Target Theorem Statements
 
-In [`Challenge.lean`](./Challenge.lean) (importing the exact `SimpleGraph` definitions from [`IndepDomination/Defs.lean`](./IndepDomination/Defs.lean)) and proved in [`Solution.lean`](./Solution.lean) (via [`IndepDomination/MainTheorem.lean`](./IndepDomination/MainTheorem.lean)):
+In [`Challenge.lean`](./Challenge.lean) (self-contained, importing only Mathlib, with inlined `SimpleGraph` definitions matching [`IndepDomination/Defs.lean`](./IndepDomination/Defs.lean)) and proved in [`Solution.lean`](./Solution.lean) (via [`IndepDomination/MainTheorem.lean`](./IndepDomination/MainTheorem.lean)):
 
 ```lean
 theorem independentDominationEven {V : Type*} [Fintype V] [DecidableEq V]
@@ -35,7 +35,7 @@ theorem independentDominationOdd {V : Type*} [Fintype V] [DecidableEq V]
     (D + 1) * (D + 3) * i ≤ (D ^ 2 + 3) * n
 ```
 
-`Challenge.lean` imports [`IndepDomination/Defs.lean`](./IndepDomination/Defs.lean) (`48` lines, zero `sorry`) so both `Challenge` and `Solution` share the exact kernel constants for `SimpleGraph.indepDominationNumber` and `SimpleGraph.IsNIndepDominatingSet`.
+`Challenge.lean` (`76` lines, zero `sorry` in definitions) is self-contained over Mathlib so Palomar can compile it in isolation, while [`IndepDomination/Defs.lean`](./IndepDomination/Defs.lean) (`48` lines) provides the matching `SimpleGraph.indepDominationNumber` and `SimpleGraph.IsNIndepDominatingSet` definitions used by `Solution.lean`.
 
 ---
 
@@ -93,7 +93,7 @@ Verified locally to accept `Solution` with `"Your solution is okay!"` across Lea
 
 | Path | Lines | Role |
 |---|---:|---|
-| [`Challenge.lean`](./Challenge.lean) | 43 | Minimal theorem statement surface for Palomar Comparator |
+| [`Challenge.lean`](./Challenge.lean) | 76 | Self-contained theorem statement surface for Palomar Comparator |
 | [`Solution.lean`](./Solution.lean) | 63 | Parity specializations matching `Challenge.lean` |
 | [`IndepDominationProof.lean`](./IndepDominationProof.lean) | 20 | Root module re-exporting all proof modules |
 | [`IndepDomination/Defs.lean`](./IndepDomination/Defs.lean) | 48 | Exact `formal-conjectures` definitions (`indepDominationNumber`) |

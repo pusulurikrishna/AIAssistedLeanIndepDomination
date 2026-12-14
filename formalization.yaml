@@ -52,10 +52,11 @@ status:
   scope: >-
     Unconditionally proves both the even and odd cases of Cho-Choi-Park
     Conjecture 1.6 in Lean 4 using only the three standard axioms (propext,
-    Classical.choice, Quot.sound). Challenge.lean imports IndepDomination/Defs.lean
-    (48 lines, zero sorry) for the exact SimpleGraph.indepDominationNumber and
-    SimpleGraph.IsNIndepDominatingSet definitions matching formal-conjectures.
-    Does not formalize every conjecture from arXiv:2107.00295 beyond Conjecture 1.6.
+    Classical.choice, Quot.sound). Challenge.lean is self-contained (importing only
+    Mathlib) and inlines the exact SimpleGraph.indepDominationNumber and
+    SimpleGraph.IsNIndepDominatingSet definitions matching IndepDomination/Defs.lean
+    and formal-conjectures. Does not formalize every conjecture from arXiv:2107.00295
+    beyond Conjecture 1.6.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
