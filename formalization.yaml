@@ -10,7 +10,7 @@ project:
     vertices with no isolated vertices (minDegree > 0) and maximum degree D,
     (D + 2)^2 * i(G) <= (D^2 + 4) * n when D is even, and
     (D + 1) * (D + 3) * i(G) <= (D^2 + 3) * n when D is odd, derived from the
-    unified bound (D^2 / 4 + D + 1) * i(G) <= (D^2 / 4 + 1) * n.
+    unified bound (floor(D^2 / 4) + D + 1) * i(G) <= (floor(D^2 / 4) + 1) * n.
   authors:
     - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
   license: "Apache-2.0"
@@ -104,6 +104,11 @@ review:
     build/comparator gates across Lean, nanoda, and con-ron.
     GitHub Copilot Fusion (free tier) was also used for a minor independent
     pre-submission verification pass on repository structure and metadata.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Challenge.lean matches the target theorem statements IndepDominationChallenge.independentDominationEven and IndepDominationChallenge.independentDominationOdd from FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean, as well as the SimpleGraph independent-domination definitions (IsDominating, IsIndepDominating, IsNIndepDominatingSet, indepDominationNumber) from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean."
 
 alignment:
   namespace: "IndepDominationChallenge"

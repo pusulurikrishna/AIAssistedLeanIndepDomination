@@ -8,8 +8,10 @@ public import IndepDomination.MainTheorem
 /-!
 # Palomar Comparator Solution Module
 
-Provides exact, zero-hypothesis proofs matching `Challenge.lean` for both parity cases
-of Cho–Choi–Park Conjecture 1.6 (`FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean`).
+Provides unconditional Lean 4 proofs matching `Challenge.lean`, using only the
+hypotheses stated in `Challenge.lean` (`hIso` and `hEven` / `hOdd`), for both
+parity cases of Cho–Choi–Park Conjecture 1.6
+(`FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean`).
 -/
 
 namespace IndepDominationChallenge

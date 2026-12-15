@@ -5,7 +5,7 @@
 
 \title{An AI-Assisted Lean 4 Formalization of Cho--Choi--Park Conjecture 1.6}
 \author{Krishna Pusuluri \\ \small (with AI-assisted Lean formalization and exposition via Google Antigravity Orchestrator)}
-\date{December 14, 2026}
+\date{December 15, 2026}
 
 \begin{document}
 \maketitle
@@ -23,7 +23,7 @@ If $D$ is even, then $(D + 2)^2 i(G) \le (D^2 + 4)n$.
 \textbf{Odd Case (\texttt{IndepDominationChallenge.independentDominationOdd}).}
 If $D$ is odd, then $(D + 1)(D + 3) i(G) \le (D^2 + 3)n$.
 \end{quote}
-Both statements in \texttt{Challenge.lean} import the exact definitions from \texttt{IndepDomination/Defs.lean} matching Google DeepMind's \texttt{formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean}). Both follow immediately from the unified integer inequality
+Both statements in \texttt{Challenge.lean} are self-contained over Mathlib, inlining the exact definitions matching \texttt{IndepDomination/Defs.lean} and Google DeepMind's \texttt{formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean}). Both follow immediately from the unified integer inequality
 \[
   \left(\left\lfloor \frac{D^2}{4} \right\rfloor + D + 1\right) i(G) \le \left(\left\lfloor \frac{D^2}{4} \right\rfloor + 1\right) n
 \]

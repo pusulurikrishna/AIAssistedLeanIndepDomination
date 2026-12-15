@@ -44,7 +44,7 @@ theorem independentDominationOdd {V : Type*} [Fintype V] [DecidableEq V]
 The formal proof spans `9,137` lines across modular Lean 4 files adapting Cho–Kim–Kim–Oum's inductive theorem (`Theorem 4.1`, `arXiv:2202.09594`):
 
 1. **Definitions & Subcubic Base Case ([`IndepDomination/Defs.lean`](./IndepDomination/Defs.lean), [`IndepDomination/Basic.lean`](./IndepDomination/Basic.lean)):**
-   Exact independent domination number definitions, graph-partition additivity (`indepDominationNumber_eq_add_of_partition`), closed-neighborhood deletion bounds, one-sum gluing, and the subcubic bound $2\,i(G) \le |V|$ (`subcubic_indepDominationNumber`) for $\Delta(G) \le 3$.
+   Exact independent domination number definitions, graph-partition additivity (`indepDominationNumber_eq_add_of_partition`), closed-neighborhood deletion bounds, one-sum gluing, and the subcubic bound $2\,i(G) \le |V|$ (`subcubic_indepDominationNumber`) for isolate-free graphs (every vertex having positive degree, derived from `0 < G.minDegree`) with $\Delta(G) \le 3$.
 2. **Brooks Coloring & Large Independent Sets ([`IndepDomination/Brooks.lean`](./IndepDomination/Brooks.lean)):**
    Connected greedy coloring for sub-$\Delta$ degree, a formal proof of Brooks' theorem (`brooks_colorable`), and independent-set extraction (`exists_indepSet_mul_ge_card_of_brooks`).
 3. **$\Delta$-Special Graphs ([`IndepDomination/SpecialGraphs.lean`](./IndepDomination/SpecialGraphs.lean)):**
